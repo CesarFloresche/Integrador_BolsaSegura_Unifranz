@@ -1,4 +1,4 @@
-# BioScan Hospitalario
+# "BolsaSegura"
 
 Panel local de inspección en Angular con YOLO, historial MySQL, chat Ollama/Gemma, cuentas con contraseña, y entrada del detector de metales LWJ-158 mediante ESP32.
 
