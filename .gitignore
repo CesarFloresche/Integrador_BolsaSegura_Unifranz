@@ -38,6 +38,38 @@ yarn-error.log
 testem.log
 /typings
 __screenshots__/
+/models/ollama/
+/.env
+
+# Local credentials and private configuration
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+**/credentials*.json
+**/secrets/
+/backend/esp32/bioscan_detector.ino
+
+# Python environments and generated files
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+/backend/servidor_yolo/runs/
+/backend/servidor_yolo/datasets/
+
+# Logs, local database exports, and redundant archive
+*.log
+*.sql.gz
+*.dump
+*.bak
+/backend/templatemo_633_celadon.zip
 
 # System files
 .DS_Store

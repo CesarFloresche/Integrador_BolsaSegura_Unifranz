@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrenar modelo YOLO · BioScan</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Segoe UI, sans-serif;
+      background: #10191a;
+      color: #e7f0ec;
+    }
+    body {
+      box-sizing: border-box;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+    h1 { margin-bottom: 8px; }
+    p { color: #b6c8c0; line-height: 1.55; }
+    label { display: block; margin: 24px 0 8px; font-weight: 600; }
+    textarea, input {
+      box-sizing: border-box;
+      width: 100%;
+      border: 1px solid #425653;
+      border-radius: 8px;
+      padding: 12px;
+      background: #172324;
+      color: #e7f0ec;
+      font: 14px/1.5 Consolas, monospace;
+    }
+    textarea { min-height: 245px; resize: vertical; }
+    button {
+      margin-top: 20px;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      background: #72d6a0;
+      color: #102019;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { cursor: wait; opacity: .6; }
+    progress { width: 100%; height: 14px; margin-top: 24px; accent-color: #72d6a0; }
+    #status { min-height: 24px; font-weight: 600; }
+    pre {
+      overflow: auto;
+      min-height: 90px;
+      max-height: 300px;
+      border: 1px solid #304341;
+      border-radius: 8px;
+      padding: 14px;
+      background: #0b1112;
+      color: #c8d8d1;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .note { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Entrenar modelo YOLO</h1>
+    <p>
+      Pega el código de descarga que genera Roboflow. El servidor extrae el
+      workspace, proyecto, versión y formato; no ejecuta el bloque como Python.
+      Al terminar, el modelo se activa en BioScan sin reiniciar el servidor.
+    </p>
+
+    <form id="trainingForm">
+      <label for="roboflowCode">Código de Roboflow</label>
+      <textarea id="roboflowCode" required spellcheck="false">from roboflow import Roboflow
+rf = Roboflow(api_key="")
+project = rf.workspace("TU_WORKSPACE").project("TU_PROYECTO")
+version = project.version(1)
+dataset = version.download("yolov8")</textarea>
+
+      <label for="apiKey">API key privada</label>
+      <input id="apiKey" type="password" autocomplete="off" required>
+      <p class="note">La clave se usa solo durante esta solicitud y no se guarda en el archivo ni en el estado del servidor.</p>
+
+      <button id="startButton" type="submit">Descargar dataset y entrenar</button>
+    </form>
+
+    <progress id="progress" max="100" value="0"></progress>
+    <p id="status" role="status" aria-live="polite">Pega los datos de Roboflow para comenzar.</p>
+    <h2>Actividad</h2>
+    <pre id="logs" aria-live="polite"></pre>
+  </main>
+
+  <script>
+    const form = document.getElementById('trainingForm');
+    const codeInput = document.getElementById('roboflowCode');
+    const apiKeyInput = document.getElementById('apiKey');
+    const startButton = document.getElementById('startButton');
+    const progress = document.getElementById('progress');
+    const status = document.getElementById('status');
+    const logs = document.getElementById('logs');
+    let polling = false;
+
+    function showState(data) {
+      status.textContent = data.error || data.message || 'Esperando...';
+      progress.value = Number(data.progress) || 0;
+      logs.textContent = (data.logs || []).join('\n');
+      startButton.disabled = data.status === 'running';
+      if (data.status !== 'running') polling = false;
+    }
+
+    async function refreshState() {
+      try {
+        const response = await fetch('/entrenamiento');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'No se pudo consultar el estado.');
+        showState(data);
+        if (data.status === 'running' && !polling) {
+          polling = true;
+          window.setTimeout(poll, 1200);
+        }
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    }
+
+    async function poll() {
+      if (!polling) return;
+      await refreshState();
+      if (polling) window.setTimeout(poll, 1200);
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      startButton.disabled = true;
+      status.textContent = 'Enviando configuración...';
+      try {
+        const response = await fetch('/entrenamiento', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: codeInput.value, api_key: apiKeyInput.value })
+        });
+        const data = await response.json();
+        apiKeyInput.value = '';
+        codeInput.value = codeInput.value.replace(
+          /(api_key\s*=\s*)(["'])([^"']*)\2/g,
+          '$1""'
+        );
+        if (!response.ok) throw new Error(data.error || 'No se pudo iniciar el entrenamiento.');
+        polling = true;
+        await refreshState();
+      } catch (error) {
+        polling = false;
+        startButton.disabled = false;
+        status.textContent = error.message;
+      }
+    });
+
+    refreshState();
+  </script>
+</body>
+</html>

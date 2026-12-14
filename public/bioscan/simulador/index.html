@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escaner de Residuos Hospitalarios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1><i class="fa-solid fa-shield-virus"></i> Escáner de Residuos Hospitalarios</h1>
+    <div id="systemStatus" class="badge-status status-offline">
+      <i class="fa-solid fa-power-off"></i> SISTEMA APAGADO
+    </div>
+  </header>
+
+  <div class="dashboard-grid">
+
+    <!-- COLUMNA IZQUIERDA: CONTROLES Y CÁMARA -->
+    <div>
+      <!-- Panel de Control -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-sliders"></i> Panel de Control del Escáner
+        </div>
+
+        <div class="main-controls">
+          <button id="btnPower" class="btn btn-primary" onclick="togglePower()">
+            <i class="fa-solid fa-power-off"></i> <span>Encender Sistema</span>
+          </button>
+          
+          <button id="btnScan" class="btn btn-warning" onclick="iniciarEscaneo()" disabled>
+            <i class="fa-solid fa-microchip"></i> Iniciar Escaneo
+          </button>
+        </div>
+
+        <div id="scannerBox" class="scanner-box state-offline">
+          <i id="bagIcon" class="fa-solid fa-dumpster bag-icon"></i>
+          <div id="scannerText" class="scanner-status-text">Sistema Apagado</div>
+        </div>
+
+        <div id="alertBanner" class="alert-banner">
+          <h4 id="alertTitle" style="margin-bottom: 5px;"></h4>
+          <p id="alertBody" style="font-size: 0.9rem;"></p>
+        </div>
+
+        <!-- Simulación del Sensor ESP32 -->
+        <div class="simulation-panel">
+          <div class="simulation-title">
+            <i class="fa-solid fa-vial-circle-check"></i> SIMULAR RESULTADO DEL SENSOR (ESP32)
+          </div>
+          <div class="controls-grid">
+             <button id="btnSimularLimpio" class="btn btn-success" onclick="configurarSimulacion('limpio')" disabled>
+              <i class="fa-solid fa-check"></i> Próxima Bolsa Limpia
+            </button>
+            <button id="btnSimularMetal" class="btn btn-danger" onclick="configurarSimulacion('metal')" disabled>
+              <i class="fa-solid fa-syringe"></i> Próxima Bolsa con Metal
+            </button>
+          </div>
+          <p id="simStatus" class="sim-status">Simulación configurada: <strong>Aleatorio</strong></p>
+        </div>
+      </div>
+
+      <!-- Módulo de Visión por Computadora (YOLO) -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-camera"></i> Inspección Visual (YOLO Backend)
+        </div>
+        
+        <div style="text-align: center;">
+          <div class="camera-stage">
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="canvas"></canvas>
+          </div>
+          
+          <div style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 6px;">
+            <strong style="display: block; color: #555;">Resultado de la IA:</strong>
+            <p id="resultado" style="font-size: 1.1rem; font-weight: bold; margin-top: 5px; color: #333;">Esperando captura...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA: INDICADORES E HISTORIAL -->
+    <div>
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-chart-line"></i> Indicadores de Seguridad
+        </div>
+
+        <div class="stats-container">
+          <div class="stat-box">
+            <div class="stat-label">Bolsas Escaneadas</div>
+            <div id="countTotal" class="stat-number">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Riesgos Detectados (Metales)</div>
+            <div id="countMetals" class="stat-number" style="color: var(--danger-red, #dc3545);">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <i class="fa-solid fa-list-check"></i> Historial de Escaneos
+        </div>
+        <div class="history-list" id="historyList">
+          <p class="empty-history" id="emptyHistoryMsg">Aún no hay registros de escaneo.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Unificación de lógica en un solo archivo o carga ordenada -->
+  <script src="script.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

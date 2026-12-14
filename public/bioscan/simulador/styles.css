@@ -1,0 +1,272 @@
+/* ==========================================================================
+   Tema Institucional: Estilo Caja Nacional de Salud (CNS)
+   ========================================================================== */
+
+:root {
+    /* Paleta de colores institucionales CNS */
+    --cns-azul-marino: #00386b; /* Color principal del logo y encabezados */
+    --cns-azul-claro: #005bb5;  /* Color para botones hover y acentos */
+    --cns-celeste: #e6f0fa;     /* Fondos secundarios o filas de tabla */
+    --cns-blanco: #ffffff;
+    --cns-fondo: #f4f7f9;       /* Fondo general limpio/clínico */
+    --cns-texto: #333333;       /* Texto principal */
+    --cns-texto-secundario: #666666;
+    --cns-borde: #c4d1de;       /* Bordes de formularios y tablas */
+    --cns-rojo-alerta: #cc0000; /* Para mensajes de error o urgencia */
+}
+
+/* --- Estilos Base --- */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--cns-fondo);
+    color: var(--cns-texto);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Encabezados y Navegación --- */
+header, .navbar, .header-institucional {
+    background-color: var(--cns-azul-marino);
+    color: var(--cns-blanco);
+    padding: 15px 30px;
+    border-bottom: 5px solid var(--cns-azul-claro);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--cns-azul-marino);
+    font-weight: 600;
+    margin-top: 0;
+}
+
+/* --- Contenedores y Tarjetas --- */
+.container, .card, .panel {
+    background-color: var(--cns-blanco);
+    border: 1px solid var(--cns-borde);
+    border-radius: 4px; /* Borde ligeramente redondeado, muy formal */
+    padding: 25px;
+    margin: 20px auto;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Formularios --- */
+label {
+    display: block;
+    font-weight: 600;
+    color: var(--cns-azul-marino);
+    margin-bottom: 5px;
+    font-size: 0.95em;
+}
+
+input[type="text"], 
+input[type="password"], 
+input[type="email"], 
+input[type="number"], 
+input[type="date"],
+select, 
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--cns-borde);
+    border-radius: 3px;
+    background-color: #fafbfc;
+    box-sizing: border-box;
+    font-size: 14px;
+    color: var(--cns-texto);
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--cns-azul-claro);
+    box-shadow: 0 0 0 3px rgba(0, 91, 181, 0.15);
+    background-color: var(--cns-blanco);
+}
+
+/* --- Botones --- */
+button, .btn, input[type="submit"] {
+    background-color: var(--cns-azul-marino);
+    color: var(--cns-blanco);
+    border: none;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase; /* Estilo de sistema institucional */
+    letter-spacing: 0.5px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover, .btn:hover, input[type="submit"]:hover {
+    background-color: var(--cns-azul-claro);
+}
+
+.btn-secundario {
+    background-color: var(--cns-blanco);
+    color: var(--cns-azul-marino);
+    border: 1px solid var(--cns-azul-marino);
+}
+
+.btn-secundario:hover {
+    background-color: var(--cns-celeste);
+}
+
+/* --- Tablas (Estilo Kardex/Reportes CNS) --- */
+table, .tabla-cns {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background-color: var(--cns-blanco);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    border: 1px solid var(--cns-borde);
+    text-align: left;
+    font-size: 14px;
+}
+
+table th {
+    background-color: var(--cns-azul-marino);
+    color: var(--cns-blanco);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+table tr:nth-child(even) {
+    background-color: var(--cns-celeste);
+}
+
+table tr:hover {
+    background-color: #dbe8f6; /* Resalte sutil al pasar el mouse */
+}
+
+/* --- Alertas y Mensajes --- */
+.alerta {
+    padding: 15px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+    border-left: 5px solid;
+}
+
+.alerta-info {
+    background-color: var(--cns-celeste);
+    border-color: var(--cns-azul-claro);
+    color: var(--cns-azul-marino);
+}
+
+.alerta-error {
+    background-color: #fdeaea;
+    border-color: var(--cns-rojo-alerta);
+    color: var(--cns-rojo-alerta);
+}
+
+/* --- Interfaz del escáner --- */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+header h1 {
+    color: var(--cns-blanco);
+    margin: 0;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px 20px;
+}
+
+.dashboard-grid > div > .card {
+    margin: 20px 0;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cns-azul-marino);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.main-controls,
+.controls-grid,
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.btn-primary { background-color: var(--cns-azul-marino); }
+.btn-secondary { background-color: #64748b; }
+.btn-warning { background-color: #d97706; }
+.btn-success { background-color: #15803d; }
+.btn-danger { background-color: var(--cns-rojo-alerta); }
+
+.scanner-box {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    min-height: 180px;
+    align-content: center;
+    margin-top: 18px;
+    border: 2px solid var(--cns-borde);
+    border-radius: 4px;
+    background: var(--cns-celeste);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bag-icon { font-size: 4rem; color: #334155; }
+.scanner-status-text { font-weight: 700; text-align: center; }
+.state-scanning { border-color: #d97706; background: #fff7ed; }
+.state-danger { border-color: var(--cns-rojo-alerta); background: #fdeaea; }
+.state-safe { border-color: #15803d; background: #f0fdf4; }
+
+.alert-banner { display: none; margin-top: 18px; padding: 14px; border-radius: 4px; }
+.alert-banner.active-danger { display: block; color: #7f1d1d; background: #fee2e2; border-left: 5px solid var(--cns-rojo-alerta); }
+.alert-banner.active-success { display: block; color: #166534; background: #dcfce7; border-left: 5px solid #15803d; }
+
+.simulation-panel { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--cns-borde); }
+.simulation-title { color: var(--cns-azul-marino); font-weight: 700; margin-bottom: 12px; }
+.sim-status { color: var(--cns-texto-secundario); font-size: 0.9rem; }
+.stat-box { padding: 16px; text-align: center; background: var(--cns-celeste); border: 1px solid var(--cns-borde); border-radius: 4px; }
+.stat-label { color: var(--cns-texto-secundario); font-size: 0.85rem; }
+.stat-number { color: var(--cns-azul-marino); font-size: 2rem; font-weight: 700; }
+.history-list { max-height: 360px; overflow-y: auto; }
+.empty-history { color: var(--cns-texto-secundario); text-align: center; }
+.history-item { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--cns-borde); }
+.tag { align-self: center; padding: 3px 8px; border-radius: 3px; color: white; font-size: 0.7rem; font-weight: 700; }
+.tag-success { background: #15803d; }
+.tag-danger { background: var(--cns-rojo-alerta); }
+.badge-status { white-space: nowrap; font-size: 0.8rem; font-weight: 700; }
+.status-online { color: #bbf7d0; }
+.status-offline, .status-danger { color: #fecaca; }
+.status-scanning { color: #fed7aa; }
+.camera-stage { position: relative; width: 100%; max-width: 640px; margin: 0 auto; background: #000; border-radius: 8px; overflow: hidden; }
+.camera-stage video, .camera-stage canvas { display: block; width: 100%; height: auto; }
+.camera-stage canvas { position: absolute; inset: 0; pointer-events: none; }
+
+@media (max-width: 760px) {
+    header { align-items: flex-start; flex-direction: column; }
+    .dashboard-grid { grid-template-columns: 1fr; padding: 0 12px 12px; }
+    .dashboard-grid > div > .card { padding: 18px; }
+    .main-controls, .controls-grid, .stats-container { grid-template-columns: 1fr; }
+}
